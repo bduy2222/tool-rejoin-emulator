@@ -18,7 +18,8 @@ end
 task.spawn(function()
     while true do
         local ok, err = pcall(function()
-            local str = string.format("%d,%s", os.time(), game.JobId)
+            -- 🎯 CẬP NHẬT: Thêm lp.UserId vào cuối chuỗi để ra đúng format 3 trường
+            local str = string.format("%d,%s,%d", os.time(), game.JobId, lp.UserId)
             fs.writefile(path, str)
         end)
         
